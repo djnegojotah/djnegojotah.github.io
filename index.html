@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Nego Jotah — Mídia Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Roboto Serif";src:url(rserif.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(an500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(an700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kaushan Script";src:url(kaushan.woff2) format("woff2");font-display:swap}
+/* VOICE: baile black charme, com a elegância de um mídia kit editorial e a memória do vinil
+   IDEA: capa de disco e flyer de baile dos anos 80/90: vinil, fita cassete, retícula, poeira de filme
+   PICTURE: o DJ recortado sobre um disco de vinil girando, com faixas de luz em degradê
+   COLOUR and TYPE: noite violeta, creme, degradê da logo (ciano → violeta → magenta); serifa condensada + Archivo Narrow em caixa alta
+   LAYOUT: bandas cheias, uma por seção do PDF, empilham no celular */
+:root{color-scheme:dark;--bg:#05030B;--ink:#F1EBDD;--mut:#CFC8E0;--c1:#22D3EE;--c2:#8B5CF6;--c3:#EC4899;--line:rgba(241,235,221,.14);--g:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:5;max-width:1280px;margin:0 auto;padding:0 max(5vw,18px)}
+.serif{font-family:"Roboto Serif",Georgia,serif;font-weight:500;font-stretch:50%;font-variation-settings:"wdth" 50,"opsz" 144;line-height:.88;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.caps{font-family:"Archivo Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.02em;line-height:1.4;color:#E7E1F2;text-align:justify;margin:0 0 18px}
+.caps b{color:#fff;font-weight:700}
+.lbl{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--c1);margin:0 0 10px}
+.pill{display:inline-block;padding:4px 12px;border-radius:4px;background:var(--c2);color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.band{position:relative;overflow:hidden;isolation:isolate;padding:clamp(70px,9vw,130px) 0;background:linear-gradient(180deg,#05030B 0%,#130A2A 58%,#2C1159 100%)}
+.sw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.tex{position:absolute;inset:0;pointer-events:none}
+.grain{z-index:20;background:url(grain.png);mix-blend-mode:overlay;opacity:.55}
+.dust{z-index:19;background:url(dust.png) center/cover;mix-blend-mode:screen;opacity:.5}
+.ht{z-index:0;background-image:radial-gradient(circle,rgba(139,92,246,.55) 1.4px,transparent 1.8px);background-size:12px 12px;-webkit-mask-image:radial-gradient(ellipse at var(--hx,85%) var(--hy,15%),#000 0%,transparent 55%);mask-image:radial-gradient(ellipse at var(--hx,85%) var(--hy,15%),#000 0%,transparent 55%);opacity:.6}
+.vinyl{position:absolute;pointer-events:none}
+.spin{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.bg{background:var(--g)}.dlb{background:rgba(241,235,221,.08);border:2px solid rgba(241,235,221,.6);color:var(--ink)}.dlb:hover{background:var(--ink);color:#120a24}
+#dlmsg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;padding:12px 22px;border-radius:999px;background:#120a24;border:1px solid rgba(241,235,221,.3);font-family:'Archivo Narrow',sans-serif;font-weight:700;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .25s}#dlmsg.on{opacity:1}.wa{background:linear-gradient(90deg,#25D366,#128C7E)}.igb{background:linear-gradient(90deg,#FA7E1E,#D62976 45%,#962FBF 75%,#4F5BD5)}
+@media(max-width:700px){.caps{text-align:left}.vids .tape,.redes .vinyl{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="vg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b1726"/><stop offset="1" stop-color="#050408"/></radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<symbol id="vinyl" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="url(#vg)"/><g fill="none" stroke="#2a2438" stroke-width=".6">
+<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="44"/></g>
+<circle cx="100" cy="100" r="99" fill="url(#shine)"/><circle cx="100" cy="100" r="32" fill="url(#lg)"/><path id="lp" d="M100 76 a24 24 0 1 1 -0.1 0" fill="none"/><text font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="7.4" letter-spacing="2.2" fill="#fff"><textPath href="#lp">BLACK HOT · NEGO JOTAH · SIDE A ·</textPath></text><circle cx="100" cy="100" r="3.4" fill="#05030B"/></symbol>
+<symbol id="tape" viewBox="0 0 220 140"><rect x="2" y="2" width="216" height="136" rx="10" fill="#141019" stroke="#3a3350" stroke-width="2"/><rect x="16" y="14" width="188" height="66" rx="5" fill="#F1EBDD"/><rect x="16" y="14" width="188" height="14" fill="url(#lg)"/><text x="110" y="52" text-anchor="middle" font-family="Kaushan Script,cursive" font-size="20" fill="#1a1030">Nego Jotah</text><text x="110" y="70" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="#4b3d6b">BLACK CHARME · R&amp;B · SIDE A</text><rect x="52" y="88" width="116" height="32" rx="16" fill="#0a0810" stroke="#3a3350"/><circle cx="72" cy="104" r="11" fill="#F1EBDD"/><circle cx="148" cy="104" r="11" fill="#F1EBDD"/><circle cx="72" cy="104" r="4" fill="#0a0810"/><circle cx="148" cy="104" r="4" fill="#0a0810"/><path d="M40 138 l14 -14 h112 l14 14" fill="#1f1a28"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor"/></g></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 7.8 19.4z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.2-1.2 2 1-.4 1.6c-3.8.6-8.4-3.9-7.8-7.8l1.6-.4 1 2z" stroke-width="1.3"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:60;background:rgba(5,3,11,.84);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top::before{content:"";display:block;height:4px;background:var(--g)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.top nav a.l:hover{color:var(--c1)}
+@media(max-width:1100px){.top nav a.l{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<a href="#inicio" aria-label="Início"><img src="logo.webp" alt="DJ Nego Jotah" style="height:40px;width:auto"></a>
+<nav aria-label="Seções"><a class="l" href="#sobre">Sobre</a><a class="l" href="#blackhot">Black Hot</a><a class="l" href="#tocou">Trajetória</a><a class="l" href="#portfolio">Portfólio</a><a class="l" href="#pista">Galeria</a><a class="l" href="#redes">Redes</a><a class="l" href="#videos">Vídeos</a>
+<a class="btn wa" style="min-height:44px;padding:0 20px;font-size:15px" href="https://wa.me/5511985279894?text=Ol%C3%A1%20Nego%20Jotah!%20Vi%20seu%20media%20kit%20e%20quero%20falar%20sobre%20uma%20data."><svg width="20" height="20"><use href="#i-wa"/></svg>Contratar</a></nav>
+</div></header>
+
+<style>
+.hero{--h:clamp(600px,58vw,940px);height:var(--h);padding:0;--hx:20%;--hy:30%}
+.hero .glow{position:absolute;left:50%;top:18%;width:min(56vw,760px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.5),transparent 66%);filter:blur(40px);z-index:1}
+.hero .rec{left:50%;top:7%;width:min(62vw,820px);height:auto;margin-left:calc(min(62vw,820px)/-2);z-index:2;opacity:.9}
+.hero .me{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%);z-index:3;filter:drop-shadow(-6px 0 14px rgba(34,211,238,.45)) drop-shadow(6px 0 16px rgba(236,72,153,.4))}
+.hero .fade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(5,3,11,.85) 70%,#05030B);z-index:5}
+.hero .tit{position:absolute;left:0;right:0;bottom:clamp(24px,4vw,56px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px}
+.hero .tit img{width:min(34vw,430px);filter:drop-shadow(0 0 28px rgba(139,92,246,.8)) drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+.hero .corner{position:absolute;top:22px;z-index:6;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.32em}
+.stamp{position:absolute;z-index:6;width:132px;height:132px}
+@media(max-width:700px){.hero .tit img{width:min(62vw,300px)}.hero{--h:clamp(640px,175vw,820px)}.hero .me{height:76%;bottom:120px}.hero .fade{bottom:0;height:46%}.hero .rec{top:12%;width:120vw;margin-left:-60vw}.stamp{width:96px;height:96px;right:12px!important;top:56px!important}}
+</style>
+<section class="band hero" id="inicio" aria-label="Capa">
+<div class="tex ht"></div>
+<div class="glow"></div>
+<svg class="vinyl rec spin" viewBox="0 0 200 200" aria-hidden="true"><use href="#vinyl"/></svg>
+<svg class="sw" style="z-index:1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="-200" y1="860" x2="700" y2="110"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M-196 862 L-188 848 L-180 834 L-172 821 L-164 807 L-155 794 L-147 781 L-139 768 L-131 755 L-122 742 L-114 729 L-106 717 L-98 705 L-89 692 L-81 680 L-73 668 L-65 657 L-56 645 L-48 633 L-40 622 L-32 611 L-24 600 L-16 589 L-8 578 L-0 567 L7 556 L15 546 L23 535 L31 525 L38 515 L46 505 L54 495 L61 485 L69 475 L76 465 L84 456 L91 446 L98 437 L105 428 L113 419 L120 410 L127 401 L134 392 L141 384 L148 375 L155 367 L162 359 L169 351 L176 343 L183 335 L190 327 L197 319 L204 312 L210 305 L217 297 L224 290 L231 283 L237 277 L244 270 L251 263 L258 257 L264 251 L271 245 L278 239 L284 233 L291 227 L297 222 L304 216 L311 211 L317 206 L324 201 L330 196 L337 191 L343 187 L349 182 L356 178 L362 174 L368 170 L375 166 L381 162 L387 159 L393 155 L399 152 L406 148 L412 145 L418 142 L423 139 L429 137 L435 134 L441 131 L447 129 L452 126 L458 124 L463 122 L469 120 L474 117 L480 115 L485 114 L490 112 L496 110 L501 108 L506 107 L511 105 L516 104 L521 102 L526 101 L531 100 L536 98 L541 97 L546 96 L551 95 L556 94 L561 93 L566 92 L571 92 L576 91 L581 90 L586 90 L591 90 L596 89 L601 89 L606 89 L611 89 L616 89 L621 90 L626 90 L632 91 L637 92 L642 92 L647 94 L652 95 L657 96 L663 98 L668 99 L673 101 L678 103 L683 105 L688 108 L693 111 L698 113 L702 107 L698 103 L693 100 L688 96 L684 93 L679 90 L674 86 L670 83 L665 80 L660 77 L655 74 L650 71 L645 68 L640 65 L635 63 L629 60 L624 58 L619 56 L613 54 L608 52 L602 50 L596 48 L591 46 L585 45 L579 44 L573 43 L567 42 L561 41 L554 40 L548 40 L542 39 L536 39 L529 39 L523 40 L517 40 L510 41 L504 41 L497 42 L491 43 L484 45 L478 46 L471 48 L465 50 L458 52 L451 54 L445 56 L438 59 L432 62 L425 64 L419 67 L412 71 L406 74 L399 77 L393 81 L386 85 L380 89 L373 93 L367 97 L360 101 L354 106 L347 110 L341 115 L334 120 L327 124 L321 130 L314 135 L308 140 L301 145 L295 151 L288 156 L281 162 L275 168 L268 174 L261 180 L254 186 L248 192 L241 199 L234 205 L227 212 L220 218 L214 225 L207 232 L200 239 L193 246 L186 254 L179 261 L172 269 L165 276 L158 284 L150 292 L143 300 L136 308 L129 316 L122 325 L115 333 L108 342 L100 351 L93 359 L86 369 L79 378 L72 387 L65 397 L58 406 L50 416 L43 426 L36 436 L29 446 L22 456 L15 467 L8 477 L1 488 L-6 499 L-13 510 L-20 521 L-27 533 L-34 544 L-41 556 L-48 568 L-55 579 L-62 591 L-69 604 L-76 616 L-83 628 L-90 641 L-97 654 L-104 666 L-111 679 L-118 692 L-125 706 L-132 719 L-139 732 L-146 746 L-153 759 L-160 773 L-167 787 L-174 801 L-182 815 L-189 829 L-196 844 L-204 858Z" fill="url(#s1)" opacity="0.85"/></svg><svg class="sw" style="z-index:1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s2" gradientUnits="userSpaceOnUse" x1="1640" y1="120" x2="820" y2="900"><stop offset="0" stop-color="#EC4899"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M1636 118 L1628 132 L1620 146 L1612 160 L1604 173 L1596 187 L1588 200 L1580 213 L1572 226 L1564 239 L1556 252 L1548 265 L1540 278 L1532 290 L1524 303 L1516 315 L1509 327 L1501 339 L1493 351 L1485 363 L1478 375 L1470 386 L1463 398 L1455 409 L1448 420 L1440 432 L1433 443 L1425 454 L1418 464 L1411 475 L1403 486 L1396 496 L1389 506 L1382 516 L1374 526 L1367 536 L1360 546 L1353 556 L1346 565 L1339 575 L1332 584 L1325 593 L1318 602 L1310 611 L1303 619 L1296 628 L1289 636 L1282 644 L1275 652 L1268 660 L1262 668 L1255 676 L1248 683 L1241 690 L1234 698 L1227 705 L1220 712 L1213 718 L1207 725 L1200 731 L1193 738 L1187 744 L1180 750 L1173 756 L1167 761 L1160 767 L1154 772 L1148 778 L1141 783 L1135 788 L1129 793 L1123 798 L1117 802 L1111 807 L1105 812 L1099 816 L1094 820 L1088 824 L1083 828 L1077 832 L1072 836 L1067 840 L1062 843 L1057 847 L1052 850 L1047 854 L1042 857 L1037 860 L1033 864 L1028 867 L1024 870 L1020 873 L1015 876 L1011 878 L1007 881 L1003 884 L999 886 L995 889 L992 892 L988 894 L984 896 L980 899 L977 901 L973 903 L969 906 L966 908 L962 910 L958 912 L955 913 L951 915 L947 917 L943 919 L940 920 L936 921 L932 923 L928 924 L924 925 L920 926 L916 926 L911 927 L907 927 L903 928 L899 928 L894 928 L890 927 L885 927 L881 926 L876 925 L872 924 L867 923 L862 921 L858 919 L853 917 L849 915 L844 913 L840 910 L835 907 L831 904 L827 901 L822 897 L818 903 L822 907 L826 911 L829 915 L833 918 L837 922 L841 926 L845 930 L849 933 L853 937 L857 940 L862 943 L866 947 L870 950 L874 953 L879 956 L883 959 L888 962 L893 964 L898 967 L903 969 L908 972 L913 974 L918 976 L923 978 L929 980 L934 981 L940 983 L946 984 L952 985 L958 986 L964 987 L970 987 L976 988 L982 988 L989 988 L995 987 L1001 987 L1008 986 L1014 985 L1021 984 L1027 983 L1033 981 L1040 979 L1046 977 L1053 975 L1059 972 L1066 970 L1072 967 L1078 964 L1085 960 L1091 957 L1097 953 L1104 949 L1110 945 L1116 941 L1122 936 L1128 932 L1134 927 L1140 922 L1146 917 L1152 911 L1158 906 L1163 900 L1169 894 L1175 888 L1181 882 L1186 876 L1192 869 L1198 863 L1203 856 L1209 849 L1214 842 L1220 835 L1226 828 L1231 821 L1237 813 L1242 806 L1248 798 L1253 790 L1259 782 L1265 774 L1270 766 L1276 758 L1282 749 L1287 741 L1293 732 L1299 723 L1305 715 L1310 706 L1316 697 L1322 688 L1328 678 L1334 669 L1340 660 L1346 650 L1352 641 L1359 631 L1365 621 L1371 611 L1377 601 L1384 591 L1390 581 L1396 570 L1403 560 L1409 549 L1416 539 L1422 528 L1429 517 L1435 506 L1442 495 L1449 484 L1455 472 L1462 461 L1469 449 L1475 438 L1482 426 L1489 414 L1496 402 L1502 390 L1509 377 L1516 365 L1523 352 L1530 340 L1537 327 L1544 314 L1551 301 L1558 288 L1565 275 L1572 261 L1579 248 L1586 234 L1593 221 L1600 207 L1607 193 L1614 179 L1621 165 L1629 151 L1636 136 L1644 122Z" fill="url(#s2)" opacity="0.8"/></svg>
+<img class="me" src="hero.webp" alt="DJ Nego Jotah com o dedo nos lábios, de boné e óculos escuros" fetchpriority="high">
+<svg class="sw" style="z-index:4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s3" gradientUnits="userSpaceOnUse" x1="980" y1="1100" x2="1640" y2="760"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="M982 1101 L986 1093 L991 1085 L995 1077 L1000 1069 L1004 1062 L1009 1054 L1014 1046 L1019 1039 L1023 1032 L1028 1025 L1033 1017 L1038 1010 L1043 1004 L1048 997 L1053 990 L1058 983 L1063 977 L1068 970 L1073 964 L1078 958 L1083 951 L1088 945 L1093 939 L1098 934 L1103 928 L1109 922 L1114 917 L1119 911 L1124 906 L1130 900 L1135 895 L1140 890 L1146 885 L1151 880 L1156 875 L1162 871 L1167 866 L1173 862 L1178 857 L1184 853 L1189 849 L1195 845 L1200 841 L1206 837 L1211 834 L1217 830 L1222 826 L1228 823 L1233 820 L1238 816 L1244 813 L1249 810 L1255 807 L1260 804 L1266 802 L1271 799 L1276 796 L1282 794 L1287 791 L1292 789 L1297 786 L1303 784 L1308 782 L1313 780 L1318 778 L1323 775 L1328 774 L1333 772 L1338 770 L1343 768 L1348 766 L1353 764 L1357 762 L1362 761 L1367 759 L1372 757 L1376 756 L1381 754 L1385 753 L1390 751 L1394 750 L1399 748 L1403 747 L1408 745 L1412 744 L1417 742 L1421 741 L1425 740 L1430 738 L1434 737 L1439 736 L1443 735 L1447 734 L1451 732 L1456 731 L1460 730 L1464 729 L1469 728 L1473 727 L1477 727 L1482 726 L1486 725 L1490 724 L1495 724 L1499 723 L1503 723 L1508 722 L1512 722 L1516 722 L1521 722 L1525 722 L1529 722 L1534 722 L1538 722 L1542 722 L1547 723 L1551 723 L1555 724 L1559 725 L1564 725 L1568 726 L1572 727 L1576 728 L1581 730 L1585 731 L1589 732 L1593 734 L1597 736 L1601 738 L1605 739 L1609 741 L1613 744 L1617 746 L1621 748 L1624 750 L1628 753 L1632 756 L1635 758 L1639 761 L1641 759 L1638 756 L1634 753 L1631 750 L1627 747 L1624 744 L1620 741 L1617 738 L1613 735 L1609 732 L1606 730 L1602 727 L1598 724 L1594 722 L1591 719 L1587 717 L1583 714 L1579 712 L1575 709 L1571 707 L1567 705 L1562 702 L1558 700 L1554 698 L1549 696 L1545 694 L1541 692 L1536 690 L1532 688 L1527 687 L1522 685 L1518 683 L1513 682 L1508 680 L1503 679 L1498 677 L1493 676 L1488 675 L1483 674 L1478 673 L1473 672 L1467 671 L1462 671 L1457 670 L1451 670 L1446 669 L1441 669 L1435 669 L1430 669 L1424 669 L1418 669 L1413 670 L1407 670 L1402 671 L1396 672 L1390 673 L1385 674 L1379 675 L1374 676 L1368 678 L1362 679 L1357 681 L1351 683 L1345 685 L1340 687 L1334 690 L1329 692 L1323 694 L1318 697 L1312 700 L1307 703 L1301 706 L1296 709 L1291 712 L1285 715 L1280 719 L1275 722 L1269 726 L1264 730 L1259 734 L1254 738 L1249 742 L1244 746 L1239 750 L1233 754 L1228 759 L1223 763 L1218 768 L1213 772 L1209 777 L1204 782 L1199 787 L1194 792 L1189 797 L1184 802 L1179 807 L1174 812 L1170 817 L1165 823 L1160 828 L1155 833 L1150 839 L1146 844 L1141 850 L1136 856 L1131 861 L1127 867 L1122 873 L1117 879 L1112 885 L1108 891 L1103 897 L1098 903 L1094 910 L1089 916 L1084 922 L1080 929 L1075 935 L1070 942 L1066 949 L1061 956 L1057 962 L1052 969 L1048 976 L1043 983 L1039 991 L1034 998 L1030 1005 L1025 1013 L1021 1020 L1017 1028 L1012 1035 L1008 1043 L1004 1051 L999 1059 L995 1067 L991 1075 L987 1083 L982 1091 L978 1099Z" fill="url(#s3)" opacity="0.9"/></svg>
+<div class="fade"></div>
+<span class="corner" style="left:max(5vw,18px)">MÍDIA KIT</span><span class="corner" style="right:max(5vw,18px)">DJ NEGO JOTAH</span>
+<svg class="stamp" style="right:7%;top:14%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#F1EBDD" stroke-width="2" stroke-dasharray="2 4"/><circle cx="60" cy="60" r="40" fill="none" stroke="#F1EBDD" stroke-width="1.4"/><path id="st" d="M60 14 a46 46 0 1 1 -0.1 0" fill="none"/><text font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.2" fill="#F1EBDD"><textPath href="#st">BLACK CHARME · R&amp;B · MÚSICA PRETA ·</textPath></text><text x="60" y="56" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#22D3EE">DESDE</text><text x="60" y="76" text-anchor="middle" font-family="Roboto Serif,Georgia,serif" font-size="22" fill="#F1EBDD">2016</text></svg>
+<div class="tit"><h1 style="margin:0"><img src="logo.webp" alt="DJ Nego Jotah"></h1><p class="serif" style="font-size:clamp(30px,3.4vw,50px)">MÍDIA KIT</p></div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.mwrap{position:relative;z-index:8;overflow:hidden;padding:14px 0;margin:-14px 0}
+.marq{overflow:hidden;background:var(--g);color:#0b0614;transform:rotate(-1.2deg);margin:0 -2vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite;padding:12px 0;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:20px;letter-spacing:.24em;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mwrap" aria-hidden="true"><div class="marq"><div><span>BLACK CHARME ✦ R&amp;B ✦ SOUL ✦ FUNK ✦ FLASHBACK ✦ CHARME DANCE ✦ MÚSICA PRETA ✦ DESDE 2016 ✦ </span><span>BLACK CHARME ✦ R&amp;B ✦ SOUL ✦ FUNK ✦ FLASHBACK ✦ CHARME DANCE ✦ MÚSICA PRETA ✦ DESDE 2016 ✦ </span><span>BLACK CHARME ✦ R&amp;B ✦ SOUL ✦ FUNK ✦ FLASHBACK ✦ CHARME DANCE ✦ MÚSICA PRETA ✦ DESDE 2016 ✦ </span><span>BLACK CHARME ✦ R&amp;B ✦ SOUL ✦ FUNK ✦ FLASHBACK ✦ CHARME DANCE ✦ MÚSICA PRETA ✦ DESDE 2016 ✦ </span></div></div></div>
+
+<style>
+.sobre{padding:0;background:#0A0614}
+.sobre .grid{display:flex;flex-wrap:wrap;min-height:min(100vh,900px)}
+.sobre .ph{flex:1 1 420px;position:relative;min-height:520px;overflow:hidden}
+.sobre .ph img.bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.sobre .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(91,33,182,.25),transparent 40%,rgba(5,3,11,.55))}
+.sobre .ph .lg{position:absolute;left:28px;top:28px;width:min(40%,200px);z-index:2;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.sobre .tx{flex:1.1 1 460px;position:relative;padding:clamp(56px,7vw,110px) max(5vw,22px);background:linear-gradient(180deg,#0A0614,#160B2E)}
+.sobre .tx>*:not(.sw){position:relative;z-index:5}
+</style>
+<section class="band sobre" id="sobre">
+<div class="grid">
+<div class="ph"><img class="bgp" src="sobre.webp" alt="Retrato do Nego Jotah de boné e óculos escuros" loading="lazy"><img class="lg" src="logo.webp" alt="" loading="lazy"></div>
+<div class="tx">
+<svg class="sw" style="" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s4" gradientUnits="userSpaceOnUse" x1="1060" y1="-100" x2="1260" y2="500"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M1059 -98 L1069 -92 L1078 -86 L1087 -80 L1097 -74 L1106 -68 L1115 -62 L1123 -56 L1132 -50 L1140 -44 L1148 -38 L1156 -32 L1164 -26 L1172 -20 L1179 -14 L1187 -8 L1194 -2 L1201 4 L1208 10 L1215 16 L1222 22 L1228 28 L1235 34 L1241 40 L1247 46 L1253 52 L1259 58 L1265 64 L1271 70 L1276 76 L1281 82 L1287 87 L1292 93 L1297 99 L1302 105 L1306 110 L1311 116 L1316 121 L1320 127 L1324 133 L1328 138 L1333 144 L1336 149 L1340 155 L1344 160 L1348 165 L1351 171 L1354 176 L1358 182 L1361 187 L1364 192 L1367 197 L1369 203 L1372 208 L1375 213 L1377 218 L1379 223 L1381 228 L1384 233 L1385 238 L1387 243 L1389 248 L1391 253 L1392 258 L1393 263 L1395 268 L1396 273 L1397 277 L1398 282 L1398 287 L1399 291 L1400 296 L1400 301 L1400 305 L1401 309 L1401 314 L1401 318 L1401 322 L1401 327 L1400 331 L1400 335 L1400 339 L1399 343 L1399 347 L1398 351 L1397 355 L1397 358 L1396 362 L1395 366 L1394 369 L1393 373 L1392 376 L1390 380 L1389 383 L1388 387 L1387 390 L1385 393 L1384 397 L1382 400 L1381 403 L1379 406 L1377 409 L1376 413 L1374 416 L1372 419 L1370 422 L1368 425 L1366 428 L1364 431 L1362 433 L1360 436 L1358 439 L1355 442 L1353 445 L1350 448 L1348 450 L1345 453 L1342 456 L1339 458 L1337 461 L1334 463 L1330 466 L1327 468 L1324 471 L1321 473 L1317 475 L1314 477 L1310 480 L1306 482 L1303 484 L1299 485 L1295 487 L1291 489 L1286 490 L1282 492 L1278 493 L1273 495 L1269 496 L1264 497 L1260 498 L1260 502 L1265 502 L1270 501 L1275 501 L1279 500 L1284 499 L1289 499 L1293 498 L1298 497 L1302 496 L1307 495 L1311 494 L1315 493 L1320 492 L1324 490 L1328 489 L1333 487 L1337 486 L1341 484 L1345 482 L1349 480 L1353 478 L1357 476 L1361 474 L1365 472 L1369 470 L1372 467 L1376 464 L1379 462 L1383 459 L1386 456 L1389 453 L1393 450 L1396 447 L1399 443 L1402 440 L1404 437 L1407 433 L1410 429 L1412 426 L1414 422 L1417 418 L1419 414 L1421 410 L1423 405 L1424 401 L1426 397 L1428 393 L1429 388 L1430 384 L1432 379 L1433 375 L1433 370 L1434 365 L1435 361 L1436 356 L1436 351 L1436 346 L1437 341 L1437 337 L1437 332 L1437 327 L1436 322 L1436 317 L1436 312 L1435 307 L1434 301 L1434 296 L1433 291 L1432 286 L1431 281 L1430 276 L1428 270 L1427 265 L1425 260 L1424 254 L1422 249 L1420 244 L1419 238 L1417 233 L1414 227 L1412 222 L1410 216 L1408 211 L1405 205 L1402 200 L1400 194 L1397 188 L1394 183 L1391 177 L1387 171 L1384 166 L1381 160 L1377 154 L1373 149 L1369 143 L1365 137 L1361 131 L1357 126 L1353 120 L1348 114 L1343 108 L1339 103 L1334 97 L1329 91 L1323 85 L1318 80 L1312 74 L1307 68 L1301 62 L1295 57 L1289 51 L1283 45 L1276 40 L1270 34 L1263 29 L1256 23 L1249 17 L1242 12 L1235 6 L1228 1 L1220 -5 L1213 -10 L1205 -16 L1197 -21 L1189 -27 L1181 -32 L1172 -37 L1164 -43 L1155 -48 L1146 -54 L1137 -59 L1128 -64 L1119 -70 L1110 -75 L1100 -80 L1091 -86 L1081 -91 L1071 -97 L1061 -102Z" fill="url(#s4)" opacity="0.7"/></svg>
+<h2 class="serif" style="font-size:clamp(92px,13vw,210px);text-align:center">SOBRE MIM</h2>
+<p class="caps" style="font-size:clamp(17px,1.5vw,21px);margin-top:36px">Nascido na capital paulista, <b>DJ Nego Jotah</b> — Jorge Luis de Campos Coelho — é DJ, produtor cultural e fundador da festa <b>Black Hot o Baile</b>, evento dedicado à difusão do black charme, do R&amp;B e da música preta em São Paulo.</p>
+<p class="caps" style="font-size:clamp(17px,1.5vw,21px)">Iniciou a carreira em 2016, atuando em eventos familiares, festas de bairro e grandes bailes da cidade. Com o passar dos anos, tornou-se presença constante nas festas de black charme, levando seu repertório elegante e dançante para públicos variados.</p>
+<p class="caps" style="font-size:clamp(17px,1.5vw,21px)">Reconhecido pelo carisma, pela versatilidade e pela capacidade de conectar pessoas através da música, segue expandindo seu trabalho com inovação, profissionalismo e paixão, fortalecendo a cena e valorizando a cultura preta no Brasil.</p>
+</div>
+</div>
+<div class="tex grain"></div>
+</section>
+
+<style>
+.bh{--hx:20%;--hy:80%}
+.bh .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.15fr);gap:clamp(24px,3vw,44px);align-items:stretch}
+.bh .c1{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.bh .c1 .ph{aspect-ratio:1/0.95;overflow:hidden;border:2px solid var(--line)}
+.bh .c1 .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.1)}
+.bh .c1 h2{margin-top:-90px;position:relative;font-size:clamp(84px,10vw,170px);text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.bh .c2{display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.genres{display:flex;flex-wrap:wrap;gap:10px}
+.genres span{padding:10px 20px;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:19px;letter-spacing:.08em;text-transform:uppercase}
+.bh .c3{position:relative;min-height:520px;overflow:hidden}
+.bh .c3 img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.bh .c3 .lg{position:absolute;left:6%;bottom:5%;width:70%;filter:drop-shadow(0 0 20px rgba(139,92,246,.8))}
+.bh .tape{position:absolute;width:190px;right:-24px;top:-28px;transform:rotate(9deg);z-index:6;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+@media(max-width:980px){.bh .g{grid-template-columns:1fr}.bh .c1 h2{margin-top:-70px}.bh .tape{right:8px;width:150px}}
+</style>
+<section class="band bh" id="blackhot">
+<div class="tex ht"></div><svg class="sw" style="" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s5" gradientUnits="userSpaceOnUse" x1="820" y1="1050" x2="1560" y2="640"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><path d="M822 1050 L823 1042 L825 1033 L826 1024 L828 1016 L830 1007 L831 999 L833 991 L835 983 L837 975 L839 967 L842 959 L844 952 L846 944 L849 937 L851 929 L854 922 L856 915 L859 908 L861 901 L864 894 L867 887 L870 880 L873 874 L876 867 L879 861 L882 854 L885 848 L888 842 L891 836 L894 830 L897 824 L901 818 L904 812 L907 807 L911 801 L914 796 L918 790 L921 785 L925 780 L929 775 L932 769 L936 764 L940 759 L944 755 L948 750 L952 745 L956 741 L960 736 L964 732 L968 727 L972 723 L977 719 L981 715 L986 711 L990 707 L995 703 L999 699 L1004 695 L1009 692 L1013 688 L1018 685 L1023 681 L1028 678 L1033 675 L1038 672 L1043 669 L1048 666 L1054 663 L1059 660 L1064 658 L1070 655 L1075 653 L1081 650 L1086 648 L1092 646 L1098 644 L1103 642 L1109 640 L1115 638 L1121 636 L1127 634 L1133 632 L1139 631 L1145 629 L1151 628 L1157 627 L1163 625 L1170 624 L1176 623 L1182 622 L1189 621 L1195 620 L1202 619 L1208 618 L1215 617 L1222 616 L1228 615 L1235 615 L1242 614 L1249 613 L1256 613 L1263 613 L1270 612 L1277 612 L1284 611 L1291 611 L1298 611 L1306 611 L1313 611 L1321 611 L1328 611 L1336 611 L1343 611 L1351 611 L1359 612 L1366 612 L1374 612 L1382 613 L1390 613 L1398 614 L1406 615 L1414 615 L1422 616 L1431 617 L1439 618 L1447 619 L1456 620 L1464 622 L1472 623 L1481 625 L1489 626 L1498 628 L1507 629 L1515 631 L1524 633 L1533 635 L1542 637 L1551 640 L1559 642 L1561 638 L1552 635 L1543 633 L1534 630 L1526 627 L1517 625 L1509 622 L1500 620 L1492 617 L1483 615 L1475 613 L1466 610 L1458 608 L1450 606 L1442 604 L1433 602 L1425 600 L1417 598 L1409 596 L1401 595 L1393 593 L1385 592 L1377 590 L1369 589 L1361 588 L1353 586 L1345 585 L1337 584 L1330 583 L1322 583 L1314 582 L1307 581 L1299 581 L1291 580 L1284 580 L1276 580 L1269 580 L1262 580 L1254 580 L1247 580 L1240 580 L1232 581 L1225 581 L1218 582 L1211 583 L1204 584 L1197 584 L1190 586 L1183 587 L1176 588 L1169 589 L1163 591 L1156 592 L1149 594 L1143 596 L1136 597 L1130 599 L1123 601 L1117 603 L1111 606 L1105 608 L1098 610 L1092 613 L1086 615 L1080 618 L1074 620 L1068 623 L1063 626 L1057 629 L1051 632 L1046 635 L1040 638 L1034 641 L1029 645 L1023 648 L1018 652 L1013 655 L1008 659 L1002 662 L997 666 L992 670 L987 674 L982 678 L977 682 L972 686 L968 691 L963 695 L958 699 L953 704 L949 708 L944 713 L940 718 L936 723 L931 728 L927 733 L923 738 L919 743 L915 748 L911 754 L907 759 L903 765 L900 771 L896 776 L892 782 L889 788 L886 794 L882 800 L879 806 L876 813 L873 819 L870 826 L867 832 L864 839 L861 846 L859 852 L856 859 L854 866 L851 873 L849 881 L847 888 L845 895 L843 903 L841 910 L839 918 L837 925 L835 933 L834 941 L832 949 L831 957 L829 965 L828 973 L827 981 L825 989 L824 998 L823 1006 L822 1015 L821 1023 L820 1032 L819 1041 L818 1050Z" fill="url(#s5)" opacity="0.75"/></svg>
+<div class="wrap g">
+<div class="c1">
+<div class="ph"><img src="pb.webp" alt="Nego Jotah em preto e branco na cabine" loading="lazy"></div>
+<h2 class="serif">BLACK<br>HOT</h2>
+<p class="caps" style="font-size:18px;margin:0">O baile criado pelo Nego Jotah para difundir o black charme, o R&amp;B e a música preta em São Paulo.</p>
+</div>
+<div class="c2">
+<div><p class="lbl">Fundador · São Paulo</p><p class="caps" style="font-size:20px">DJ e produtor cultural, Nego Jotah é o fundador da festa <b>Black Hot o Baile</b>, um evento dedicado à difusão do black charme, do R&amp;B e da música preta na cidade de São Paulo.</p></div>
+<div><p class="lbl">O que rola no set</p><div class="genres"><span>R&amp;B</span><span>Black Charme</span><span>Afrobeats</span><span>Dancehall</span><span>Funk</span><span>Flashback Black</span><span>Brasilidades</span></div></div>
+<p class="caps" style="font-size:20px;margin:0">Um repertório elegante e dançante, que vai do baile charme à pista contemporânea, sempre com a música preta no centro.</p>
+<div style="border-top:2px solid var(--line);padding-top:18px"><p class="lbl" style="margin-bottom:4px">Na pista desde</p><p class="serif" style="font-size:clamp(90px,9vw,130px)">2016</p></div>
+</div>
+<div class="c3"><img class="p" src="conexao.webp" alt="Nego Jotah tocando na Conexão Black" loading="lazy"><img class="lg" src="logo.webp" alt="" loading="lazy"></div>
+</div>
+<svg class="tape" viewBox="0 0 220 140" aria-hidden="true" style="position:absolute;right:4%;top:40px"><use href="#tape"/></svg>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.tocou h2{text-align:center;font-size:clamp(64px,10vw,150px)}
+.tocou .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:30px}
+.vl{display:flex;flex-direction:column;gap:30px}
+.vn{display:flex;align-items:center;gap:20px}
+.vn.r{flex-direction:row-reverse;text-align:right}
+.vth{width:clamp(84px,8vw,128px);aspect-ratio:1;flex:none;overflow:hidden;border:3px solid rgba(241,235,221,.7);box-shadow:0 12px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--c1),var(--c2) 55%,var(--c3));color:#fff}
+.vth img{width:100%;height:100%;object-fit:cover}
+.vn .serif{font-size:clamp(32px,3.3vw,54px)}
+.vn .pill{margin-bottom:8px}
+.tocou .mid{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.tocou .mid .vinyl{left:50%;top:6%;width:92%;height:auto;margin-left:-46%;opacity:.75}
+.tocou .mid img{position:relative;width:118%;max-width:none;margin:0 -9%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+@media(max-width:980px){.tocou .g{grid-template-columns:1fr}.tocou .mid{order:-1}.vn.r{flex-direction:row;text-align:left}}
+</style>
+<section class="band tocou" id="tocou" style="--hx:85%;--hy:85%">
+<div class="tex ht"></div>
+<div class="wrap">
+<h2 class="serif">ONDE JÁ TOCOU</h2>
+<div class="g">
+<div class="vl">
+<div class="vn"><div class="vth"><img src="conexao.webp" alt="" loading="lazy" style="object-position:center 30%"></div><div><span class="pill">Baile black</span><p class="serif">CONEXÃO<br>BLACK</p></div></div>
+<div class="vn"><div class="vth"><img src="point.webp" alt="" loading="lazy" style="object-position:55% center"></div><div><span class="pill">Baile black</span><p class="serif">POINT<br>BLACK</p></div></div>
+<div class="vn"><div class="vth"><svg width="50%" height="50%"><use href="#i-pin"/></svg></div><div><span class="pill">Marco da carreira · RJ</span><p class="serif">VIADUTO DE<br>MADUREIRA</p></div></div>
+</div>
+<div class="mid"><svg class="vinyl spin" viewBox="0 0 200 200" aria-hidden="true"><use href="#vinyl"/></svg><img src="aponta.webp" alt="Nego Jotah apontando, com a controladora no ombro" loading="lazy"></div>
+<div class="vl">
+<div class="vn r"><div class="vth"><svg width="50%" height="50%"><use href="#i-note"/></svg></div><div><span class="pill">Black charme</span><p class="serif">BAILE DA<br>LUXURY</p></div></div>
+<div class="vn r"><div class="vth"><svg width="50%" height="50%"><use href="#i-note"/></svg></div><div><span class="pill">Black charme</span><p class="serif">AFRO<br>LOVERS</p></div></div>
+<div class="vn r"><div class="vth"><svg width="50%" height="50%"><use href="#i-note"/></svg></div><div><span class="pill">Black charme</span><p class="serif">ENCONTRO<br>CHARME</p></div></div>
+<div class="vn r"><div class="vth"><svg width="50%" height="50%"><use href="#i-note"/></svg></div><div><span class="pill">Black charme</span><p class="serif">QUINTAL<br>DA XIKA</p></div></div>
+</div>
+</div>
+</div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.port .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.6fr);gap:clamp(28px,4vw,56px)}
+.port .side{display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.yt{display:block;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(34,211,238,.9),rgba(139,92,246,.9) 55%,rgba(236,72,153,.9));box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .2s}.yt:hover{transform:translateY(-3px)}
+.ytth{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}.ytth img{width:100%;height:100%;object-fit:cover}.ytpl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pfbox{padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,rgba(34,211,238,.9),rgba(139,92,246,.9) 55%,rgba(236,72,153,.9));box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.casas{display:flex;flex-wrap:wrap;gap:8px}
+.casas span{padding:7px 14px;border:2px solid rgba(241,235,221,.5);border-radius:999px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.pfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.pf{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pfi{width:100%;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center}
+.pfi img{max-height:100%;width:auto;object-fit:contain;box-shadow:0 18px 36px rgba(0,0,0,.6);outline:2px solid rgba(241,235,221,.35);transition:transform .25s}
+.pf:hover .pfi img{transform:rotate(-1.5deg) scale(1.03)}
+.pf figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px}
+.pf b{font-family:"Roboto Serif",Georgia,serif;font-weight:500;font-stretch:50%;font-variation-settings:"wdth" 50;font-size:clamp(22px,2vw,30px);line-height:.95;text-transform:uppercase}
+.pf small{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:980px){.port .g{grid-template-columns:1fr}.pfs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band port" id="portfolio" style="--hx:10%;--hy:90%">
+<div class="tex ht"></div>
+<div class="wrap g">
+<div class="side">
+<div><h2 class="serif" style="font-size:clamp(64px,5.8vw,96px)">PORTFÓLIO</h2><p class="lbl" style="margin-top:22px">Noites que ele comandou</p><p class="caps" style="font-size:18px">Festas, bailes e noites temáticas em que o Nego Jotah esteve nas pick-ups. Nas noites especiais de <b>Snoop Dogg</b> e <b>Michael Jackson</b>, o set foi dele.</p></div>
+<a class="yt" href="https://youtu.be/InxIHrh13Sc"><span class="ytth"><img src="yt.webp" alt="Clipe Joga, de Kleber Milo e Nego Jotah" loading="lazy"><span class="ytpl"><svg width="60" height="42" viewBox="0 0 40 28"><rect width="40" height="28" rx="7" fill="#FF0000"/><path d="M16 8v12l10-6z" fill="#fff"/></svg></span></span><span style="display:block;padding:14px 18px 16px"><span class="lbl" style="display:block;color:#fff;margin:0 0 6px">Música · YouTube</span><span class="serif" style="display:block;font-size:44px">JOGA</span><span class="caps" style="display:block;font-size:15px;margin:8px 0 0;color:#fff;text-align:left">Kleber Milo &amp; Nego Jotah · prod. Kleber Milo · Assista no YouTube</span></span></a>
+<div><p class="lbl">Casas e festas</p><div class="casas"><span>Black Hot o Baile</span><span>Bub's São Miguel</span><span>Mask House</span><span>Point Black</span><span>Love Love Leste</span><span>Tonel Rústico Bar</span></div></div>
+</div>
+<div class="pfs"><figure class="pf"><div class="pfi"><img src="f_snoop.webp" alt="Flyer Especial Snoop Dogg" loading="lazy"></div><figcaption><span class="pill">Set do Nego Jotah</span><b>Especial Snoop Dogg</b><small>Black Hot o Baile · 28/11</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_mj.webp" alt="Flyer Especial Michael Jackson" loading="lazy"></div><figcaption><span class="pill">Set do Nego Jotah</span><b>Especial Michael Jackson</b><small>Black Hot o Baile · 07/11</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_blackout.webp" alt="Flyer Baile do Blackout" loading="lazy"></div><figcaption><span class="pill">Atração da noite</span><b>Baile do Blackout</b><small>Bub's São Miguel · 12/06</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_sauce.webp" alt="Flyer Black Sauce" loading="lazy"></div><figcaption><span class="pill">No line-up</span><b>Black Sauce</b><small>Mask House · 13/11</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_bubs.webp" alt="Flyer Black Hot o Baile" loading="lazy"></div><figcaption><span class="pill">No line-up</span><b>Black Hot o Baile</b><small>Bub's · 19/11</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_point.webp" alt="Flyer Point Black" loading="lazy"></div><figcaption><span class="pill">Atração da noite</span><b>Point Black</b><small>Vila Dalila · 20/09</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_quarta.webp" alt="Flyer Quarta Black" loading="lazy"></div><figcaption><span class="pill">No line-up</span><b>Quarta Black</b><small>Love Love Leste · 05/08</small></figcaption></figure><figure class="pf"><div class="pfi"><img src="f_bho.webp" alt="Flyer Black Hot o Baile" loading="lazy"></div><figcaption><span class="pill">No line-up</span><b>Black Hot o Baile</b><small>Love Love Leste · 01/08</small></figcaption></figure></div>
+</div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.pista h2{text-align:center;font-size:clamp(76px,12vw,190px)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:44px}
+.gal figure{margin:0;aspect-ratio:3/4.2;overflow:hidden;border:2px solid rgba(241,235,221,.35);box-shadow:0 20px 40px rgba(0,0,0,.55);position:relative}
+.gal figure:nth-child(odd){transform:translateY(34px)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figure::after{content:"";position:absolute;inset:0;background:url(dust.png) center/cover;mix-blend-mode:screen;opacity:.35}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure:nth-child(odd){transform:none}}
+</style>
+<section class="band pista" id="pista">
+<svg class="sw" style="" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s6" gradientUnits="userSpaceOnUse" x1="-100" y1="260" x2="1100" y2="110"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M-99 262 L-90 259 L-81 256 L-72 253 L-63 250 L-53 247 L-44 245 L-35 242 L-26 240 L-17 237 L-8 235 L2 233 L11 231 L20 229 L29 227 L38 225 L48 223 L57 221 L66 220 L75 218 L84 216 L93 215 L102 213 L112 212 L121 211 L130 209 L139 208 L148 207 L157 205 L166 204 L175 203 L185 202 L194 201 L203 200 L212 199 L221 198 L230 197 L239 196 L248 195 L257 194 L266 193 L275 193 L284 192 L293 191 L302 190 L311 190 L320 189 L329 188 L338 188 L347 187 L356 187 L365 186 L374 186 L383 185 L392 185 L401 184 L410 184 L419 184 L428 183 L437 183 L446 183 L455 183 L464 182 L473 182 L482 182 L490 182 L499 182 L508 182 L517 182 L526 182 L535 182 L544 182 L552 182 L561 182 L570 182 L579 182 L587 182 L596 182 L605 182 L614 182 L622 182 L631 182 L640 182 L649 182 L657 182 L666 182 L675 182 L683 182 L692 182 L700 181 L709 181 L717 181 L726 181 L735 181 L743 180 L752 180 L760 179 L769 179 L777 179 L785 178 L794 177 L802 177 L811 176 L819 175 L827 175 L836 174 L844 173 L852 172 L860 171 L868 170 L877 169 L885 167 L893 166 L901 165 L909 163 L917 162 L925 160 L933 159 L941 157 L949 156 L957 154 L965 152 L973 150 L980 148 L988 146 L996 144 L1004 142 L1011 140 L1019 138 L1026 136 L1034 134 L1041 132 L1049 129 L1056 127 L1064 124 L1071 122 L1079 120 L1086 117 L1093 115 L1101 112 L1099 108 L1092 110 L1085 112 L1077 114 L1070 116 L1062 118 L1054 119 L1047 121 L1039 122 L1032 123 L1024 125 L1016 126 L1008 127 L1001 128 L993 129 L985 130 L977 131 L969 132 L962 133 L954 133 L946 134 L938 135 L930 135 L922 136 L914 136 L906 137 L898 137 L890 138 L882 138 L874 138 L866 139 L858 139 L849 139 L841 140 L833 140 L825 140 L817 141 L808 141 L800 141 L792 142 L784 142 L775 142 L767 143 L759 143 L750 143 L742 143 L733 144 L725 144 L716 144 L708 145 L699 145 L691 145 L682 145 L674 146 L665 146 L657 146 L648 147 L639 147 L631 147 L622 148 L613 148 L604 148 L596 149 L587 149 L578 149 L569 149 L561 150 L552 150 L543 150 L534 151 L525 151 L516 151 L508 152 L499 152 L490 152 L481 152 L472 153 L463 153 L454 153 L445 154 L436 154 L427 154 L418 155 L409 155 L400 156 L391 156 L382 156 L373 157 L364 157 L355 158 L345 158 L336 159 L327 160 L318 160 L309 161 L300 162 L291 163 L282 163 L272 164 L263 165 L254 166 L245 167 L236 168 L227 169 L218 171 L208 172 L199 173 L190 175 L181 176 L172 178 L162 179 L153 181 L144 183 L135 185 L126 187 L117 189 L108 191 L98 193 L89 195 L80 197 L71 200 L62 202 L53 205 L44 207 L35 210 L26 213 L17 215 L7 218 L-2 221 L-11 224 L-20 227 L-29 230 L-38 234 L-47 237 L-56 240 L-65 244 L-74 247 L-83 251 L-92 254 L-101 258Z" fill="url(#s6)" opacity="0.55"/></svg>
+<div class="wrap">
+<h2 class="serif">NA PISTA</h2>
+<div class="gal">
+<figure><img src="pista.webp" alt="Nego Jotah na cabine estendendo a mão" loading="lazy"></figure>
+<figure><img src="pb.webp" alt="Nego Jotah em preto e branco na controladora" loading="lazy"></figure>
+<figure><img src="col.webp" alt="Nego Jotah sorrindo enquanto toca" loading="lazy" style="object-position:center 35%"></figure>
+<figure><img src="point.webp" alt="Nego Jotah tocando na Point Black" loading="lazy" style="object-position:55% center"></figure>
+</div>
+</div>
+<div class="tex grain"></div>
+</section>
+
+<style>
+.redes h2{text-align:center;font-size:clamp(64px,10vw,160px)}
+.redes .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;margin-top:30px}
+.phone{display:block;width:min(100%,340px);margin:0 auto;padding:12px;border-radius:46px;background:linear-gradient(145deg,#3a3350,#0d0a16);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.15),0 0 50px rgba(139,92,246,.35);transform:rotate(-4deg);transition:transform .25s}
+.phone:hover{transform:rotate(0)}
+.phone img{width:100%;border-radius:34px}
+.redes .me{display:flex;justify-content:center}
+.redes .me img{width:min(100%,400px)}
+@media(max-width:980px){.redes .g{grid-template-columns:1fr}.redes .me{order:-1}}
+</style>
+<section class="band redes" id="redes" style="--hx:50%;--hy:20%">
+<div class="tex ht"></div>
+<svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true" style="width:520px;height:520px;right:-180px;bottom:-160px;opacity:.6;z-index:1"><use href="#vinyl"/></svg>
+<div class="wrap">
+<h2 class="serif">REDES SOCIAIS</h2>
+<div class="g">
+<a class="phone" href="https://instagram.com/djnegojotah7" aria-label="Abrir o perfil @djnegojotah7 no Instagram"><img src="igprint.webp" alt="Perfil do Instagram de @djnegojotah7" loading="lazy"></a>
+<div class="me"><img src="banco.webp" alt="Nego Jotah sentado no banquinho ao lado da controladora" loading="lazy"></div>
+<div>
+<p class="lbl">Instagram</p>
+<p class="serif" style="font-size:clamp(64px,7vw,110px)">SIGA E<br>ACOMPANHE</p>
+<p class="caps" style="font-size:19px;margin-top:18px">Vídeos, noites, bastidores e a agenda do Nego Jotah. Siga no Instagram e fique por dentro de onde ele vai tocar.</p>
+<a class="btn igb" href="https://instagram.com/djnegojotah7" style="min-height:76px;padding:0 34px 0 26px;font-size:clamp(24px,2.6vw,36px)"><svg width="44" height="44"><use href="#i-ig"/></svg><span style="display:flex;flex-direction:column;line-height:1"><small style="font-size:13px;letter-spacing:.26em;margin-bottom:6px">SEGUIR NO INSTAGRAM</small>@djnegojotah7</span></a>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><a class="btn wa" href="https://wa.me/5511985279894?text=Ol%C3%A1%20Nego%20Jotah!%20Vi%20seu%20media%20kit%20e%20quero%20falar%20sobre%20uma%20data."><svg width="24" height="24"><use href="#i-wa"/></svg>(11) 98527-9894</a><a class="btn bg" href="mailto:negojota1@gmail.com"><svg width="24" height="24"><use href="#i-mail"/></svg>negojota1@gmail.com</a></div>
+</div>
+</div>
+</div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.vids h2{font-size:clamp(76px,11vw,170px)}
+.reels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:44px}
+.rv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.rph{display:block;width:100%;aspect-ratio:9/16;padding:8px;border-radius:30px;background:linear-gradient(145deg,#3a3350,#0d0a16);box-shadow:0 24px 44px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.15),0 0 34px rgba(139,92,246,.3);transition:transform .25s}
+.rv:hover .rph{transform:translateY(-6px) rotate(-1deg)}
+.rscr{position:relative;display:block;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#000}
+.rscr img{width:100%;height:100%;object-fit:cover}
+.rtop{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.rplay{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;padding-left:4px}
+.rlk{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.rv b{font-family:"Roboto Serif",Georgia,serif;font-weight:500;font-stretch:50%;font-variation-settings:"wdth" 50;font-size:clamp(24px,2.2vw,34px);line-height:.95;text-transform:uppercase}
+@media(max-width:1100px){.reels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+</style>
+<section class="band vids" id="videos" style="--hx:90%;--hy:10%">
+<div class="tex ht"></div>
+<svg class="tape" viewBox="0 0 220 140" aria-hidden="true" style="position:absolute;left:4%;top:60px;width:170px;transform:rotate(-8deg);z-index:2;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))"><use href="#tape"/></svg>
+<div class="wrap" style="text-align:center">
+<h2 class="serif">VÍDEOS</h2>
+<p class="lbl" style="margin-top:14px;letter-spacing:.36em">Ele na pista · toque para assistir</p>
+<div class="reels"><a class="rv" href="https://www.instagram.com/reel/DeHFgo6Rxvg/"><span class="rph"><span class="rscr"><img src="v1.webp" alt="Vídeo do Nego Jotah: Festa Preta" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 94</span></span></span><span class="pill">Especial Festa de Garagem</span><b>Festa Preta</b></a><a class="rv" href="https://www.instagram.com/reel/DeHE66RRY1K/"><span class="rph"><span class="rscr"><img src="v2.webp" alt="Vídeo do Nego Jotah: Festa Preta" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 193</span></span></span><span class="pill">Loving Every Minute</span><b>Festa Preta</b></a><a class="rv" href="https://www.instagram.com/reel/Dddi50ezvby/"><span class="rph"><span class="rscr"><img src="v3.webp" alt="Vídeo do Nego Jotah: Happy Hour Black" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 185</span></span></span><span class="pill">Toda sexta-feira</span><b>Happy Hour Black</b></a><a class="rv" href="https://www.instagram.com/reel/DcxRuU-NVc0/"><span class="rph"><span class="rscr"><img src="v4.webp" alt="Vídeo do Nego Jotah: Love Love Leste" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 47</span></span></span><span class="pill">Quarta Black</span><b>Love Love Leste</b></a><a class="rv" href="https://www.instagram.com/reel/DbdtVvBur0o/"><span class="rph"><span class="rscr"><img src="v5.webp" alt="Vídeo do Nego Jotah: Point Black" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 708</span></span></span><span class="pill">Edição de 08/08</span><b>Point Black</b></a><a class="rv" href="https://www.instagram.com/reel/DbggEK0SnwD/"><span class="rph"><span class="rscr"><img src="v6.webp" alt="Vídeo do Nego Jotah: Tardezinha do Charme" loading="lazy"><span class="rtop"><svg width="18" height="18"><use href="#i-ig"/></svg>Reels</span><span class="rplay"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="rlk">&#9829; 169</span></span></span><span class="pill">Black Estilo Charme</span><b>Tardezinha do Charme</b></a></div>
+</div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<style>
+.cont{padding-bottom:0}
+.cont .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end}
+.cont .ph{position:relative;display:flex;align-items:flex-end}
+.cont .ph img{width:100%;max-width:640px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.cont .tx{padding-bottom:clamp(70px,9vw,130px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.wbig{white-space:nowrap;display:inline-flex;align-items:center;gap:22px;margin-top:44px;padding:22px 48px 22px 34px;border-radius:999px;background:linear-gradient(90deg,#25D366,#128C7E);color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:clamp(36px,4.6vw,66px);line-height:1;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 20px 50px rgba(37,211,102,.45);transition:transform .2s}
+.wbig:hover{transform:translateY(-3px)}
+.wbig small{display:block;font-size:clamp(13px,1.3vw,19px);letter-spacing:.3em;margin-bottom:8px}
+@media(max-width:900px){.cont .g{grid-template-columns:1fr}.cont .ph{order:2;justify-content:center}.cont .tx{padding-bottom:10px}}
+</style>
+<section class="band cont" id="contato">
+<svg class="sw" style="" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s7" gradientUnits="userSpaceOnUse" x1="-140" y1="1000" x2="800" y2="1100"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M-137 1003 L-128 992 L-119 983 L-110 973 L-101 964 L-92 955 L-84 946 L-75 937 L-66 929 L-57 921 L-48 913 L-39 905 L-30 898 L-21 890 L-12 883 L-4 876 L5 869 L14 863 L23 856 L31 850 L40 844 L48 838 L57 833 L65 827 L74 822 L82 817 L90 812 L98 807 L107 802 L115 798 L123 793 L131 789 L139 785 L147 781 L155 777 L162 774 L170 770 L178 767 L185 764 L193 761 L201 758 L208 755 L216 752 L223 750 L231 747 L238 745 L245 743 L253 741 L260 739 L267 738 L274 736 L281 735 L288 734 L296 733 L303 732 L310 731 L317 731 L324 730 L331 730 L337 730 L344 730 L351 730 L358 730 L365 731 L371 732 L378 732 L385 733 L391 734 L398 736 L404 737 L411 739 L417 740 L423 742 L430 744 L436 746 L442 748 L449 751 L455 753 L461 756 L467 758 L473 761 L479 764 L485 767 L491 770 L497 773 L503 777 L509 780 L515 784 L520 787 L526 791 L532 795 L538 799 L543 803 L549 807 L555 811 L561 816 L566 820 L572 824 L578 829 L583 834 L589 838 L595 843 L600 848 L606 853 L612 858 L617 863 L623 869 L629 874 L634 880 L640 885 L646 891 L652 897 L657 902 L663 908 L668 914 L674 921 L680 927 L685 933 L691 940 L696 946 L702 953 L707 960 L713 967 L718 974 L724 981 L729 988 L734 995 L740 1003 L745 1010 L750 1018 L755 1026 L760 1034 L765 1042 L770 1050 L774 1058 L779 1067 L784 1075 L788 1084 L792 1093 L797 1101 L803 1099 L800 1089 L796 1080 L793 1071 L789 1062 L785 1053 L782 1044 L778 1035 L774 1026 L771 1018 L767 1009 L763 1000 L759 992 L755 983 L751 975 L747 966 L743 958 L739 950 L735 942 L731 934 L727 926 L722 918 L718 910 L713 902 L709 895 L704 887 L699 880 L694 873 L689 865 L684 858 L679 851 L674 844 L669 838 L663 831 L658 825 L652 818 L647 812 L641 806 L635 800 L629 794 L623 788 L617 783 L611 777 L605 772 L598 767 L592 762 L585 757 L579 753 L572 748 L565 744 L559 740 L552 736 L545 732 L538 728 L531 724 L524 721 L517 718 L510 714 L503 711 L495 709 L488 706 L481 703 L474 701 L466 699 L459 696 L451 694 L444 693 L436 691 L429 689 L421 688 L414 687 L406 685 L399 684 L391 684 L383 683 L376 682 L368 682 L360 681 L352 681 L344 681 L337 681 L329 682 L321 682 L313 683 L305 683 L297 684 L289 685 L281 686 L273 688 L265 689 L257 691 L249 693 L241 695 L233 697 L224 699 L216 702 L208 704 L200 707 L192 710 L183 714 L175 717 L167 721 L159 724 L150 728 L142 733 L134 737 L126 742 L118 746 L109 751 L101 756 L93 762 L85 767 L77 773 L68 779 L60 785 L52 791 L44 798 L36 805 L28 812 L20 819 L12 826 L4 833 L-5 841 L-13 849 L-21 857 L-29 865 L-37 873 L-45 882 L-53 891 L-61 900 L-69 909 L-77 918 L-85 927 L-93 937 L-102 947 L-110 956 L-118 966 L-126 977 L-135 987 L-143 997Z" fill="url(#s7)" opacity="0.8"/></svg><svg class="sw" style="" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s8" gradientUnits="userSpaceOnUse" x1="1100" y1="-100" x2="1420" y2="600"><stop offset="0" stop-color="#EC4899"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M1099 -97 L1109 -93 L1120 -88 L1130 -83 L1140 -78 L1150 -73 L1160 -68 L1170 -63 L1179 -58 L1189 -53 L1198 -48 L1207 -42 L1216 -37 L1225 -31 L1234 -26 L1242 -21 L1251 -15 L1259 -10 L1267 -4 L1275 2 L1283 7 L1291 13 L1298 18 L1306 24 L1313 30 L1321 35 L1328 41 L1335 47 L1342 52 L1349 58 L1355 64 L1362 69 L1368 75 L1375 81 L1381 86 L1387 92 L1393 98 L1399 103 L1405 109 L1410 115 L1416 120 L1421 126 L1427 132 L1432 137 L1437 143 L1442 149 L1447 154 L1451 160 L1456 166 L1461 171 L1465 177 L1469 183 L1473 188 L1477 194 L1481 200 L1485 205 L1489 211 L1492 217 L1496 222 L1499 228 L1502 234 L1505 239 L1508 245 L1511 251 L1513 256 L1516 262 L1518 268 L1521 273 L1523 279 L1525 284 L1527 290 L1528 295 L1530 301 L1531 306 L1533 312 L1534 317 L1535 323 L1536 328 L1537 333 L1538 339 L1539 344 L1539 349 L1540 354 L1540 360 L1540 365 L1541 370 L1541 375 L1541 380 L1541 385 L1541 390 L1540 394 L1540 399 L1540 404 L1539 409 L1539 413 L1538 418 L1537 423 L1536 427 L1536 432 L1535 437 L1534 441 L1533 446 L1532 450 L1530 454 L1529 459 L1528 463 L1526 468 L1525 472 L1523 477 L1522 481 L1520 485 L1518 490 L1516 494 L1514 498 L1512 503 L1510 507 L1507 511 L1505 515 L1503 520 L1500 524 L1497 528 L1494 532 L1491 536 L1488 540 L1485 544 L1481 548 L1478 552 L1474 556 L1470 560 L1466 564 L1462 568 L1458 571 L1454 575 L1449 579 L1444 582 L1439 585 L1435 588 L1429 592 L1424 594 L1419 597 L1421 603 L1427 600 L1433 598 L1438 595 L1444 593 L1449 590 L1455 588 L1460 585 L1465 582 L1470 579 L1475 576 L1480 573 L1485 570 L1490 567 L1495 564 L1500 561 L1504 557 L1509 554 L1513 550 L1518 547 L1522 543 L1526 539 L1530 535 L1534 531 L1538 527 L1542 523 L1545 518 L1549 514 L1552 509 L1555 505 L1558 500 L1561 495 L1564 490 L1567 485 L1569 480 L1572 475 L1574 470 L1576 464 L1578 459 L1580 454 L1581 448 L1583 443 L1584 437 L1585 431 L1586 426 L1587 420 L1588 414 L1589 408 L1589 402 L1589 396 L1589 391 L1589 385 L1589 379 L1589 373 L1588 367 L1588 361 L1587 355 L1586 349 L1585 343 L1584 337 L1582 331 L1581 325 L1580 318 L1578 312 L1576 306 L1574 300 L1572 294 L1570 288 L1568 282 L1566 276 L1563 270 L1561 264 L1558 258 L1555 251 L1552 245 L1549 239 L1546 233 L1543 227 L1540 221 L1536 215 L1533 209 L1529 202 L1525 196 L1521 190 L1517 184 L1513 178 L1509 172 L1505 166 L1500 160 L1496 154 L1491 147 L1486 141 L1481 135 L1476 129 L1471 123 L1465 117 L1460 111 L1454 105 L1449 99 L1443 94 L1437 88 L1431 82 L1424 76 L1418 70 L1411 65 L1405 59 L1398 53 L1391 48 L1384 42 L1377 37 L1369 31 L1362 26 L1354 21 L1346 16 L1338 10 L1330 5 L1322 0 L1314 -5 L1306 -10 L1297 -15 L1288 -20 L1280 -24 L1271 -29 L1262 -34 L1252 -38 L1243 -43 L1234 -48 L1224 -52 L1215 -57 L1205 -61 L1195 -65 L1185 -70 L1175 -74 L1165 -78 L1154 -82 L1144 -86 L1133 -91 L1123 -95 L1112 -99 L1101 -103Z" fill="url(#s8)" opacity="0.7"/></svg>
+<div class="wrap g">
+<div class="ph"><img src="ombro.webp" alt="Nego Jotah com a controladora no ombro" loading="lazy"></div>
+<div class="tx">
+<h2 class="serif" style="font-size:clamp(64px,9vw,170px)">CONTATO<br>PROFISSIONAL</h2>
+<a class="wbig" href="https://wa.me/5511985279894?text=Ol%C3%A1%20Nego%20Jotah!%20Vi%20seu%20media%20kit%20e%20quero%20falar%20sobre%20uma%20data."><svg width="1.1em" height="1.1em"><use href="#i-wa"/></svg><span style="display:flex;flex-direction:column;text-align:left"><small>CHAME NO WHATSAPP</small>(11) 98527-9894</span></a>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px">
+<a class="btn bg" href="mailto:negojota1@gmail.com" style="min-height:62px;font-size:clamp(19px,2vw,28px)"><svg width="30" height="30"><use href="#i-mail"/></svg>negojota1@gmail.com</a>
+<a class="btn bg" href="https://instagram.com/djnegojotah7" style="min-height:62px;font-size:clamp(19px,2vw,28px)"><svg width="30" height="30"><use href="#i-ig"/></svg>@djnegojotah7</a>
+</div>
+
+</div>
+</div>
+<div class="tex dust"></div><div class="tex grain"></div>
+</section>
+
+<footer style="border-top:1px solid var(--line);background:#05030B">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;padding-top:26px;padding-bottom:30px">
+<img src="logo.webp" alt="DJ Nego Jotah" style="height:40px;width:auto">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--mut)">BLACK CHARME · R&amp;B · MÚSICA PRETA</span>
+<a href="#inicio" style="margin-left:auto;font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--c1)">VOLTAR AO TOPO ↑</a>
+</div>
+</footer>
+
+</body>
+</html>
